@@ -17,6 +17,7 @@
         <a href="orders.html">我的訂單</a>
         <a href="admin.html">管理員介面</a>
       </nav>
+      <button id="language-switch" class="language-switch" type="button" lang="en" aria-label="Switch to English">English</button>
     </header>
     <main class="container page-content">
       <a class="back-link" href="menu.html">← 返回蛋糕菜單</a>
@@ -39,9 +40,9 @@
                 <span>*</span>
                 <select name="size" required>
                   <option value="">請選擇</option>
-                  <option>6 吋</option>
-                  <option>8 吋</option>
-                  <option>10 吋</option>
+                  <option value="6 吋">6 吋</option>
+                  <option value="8 吋">8 吋</option>
+                  <option value="10 吋">10 吋</option>
                 </select>
               </label>
               <label>
@@ -49,10 +50,10 @@
                 <span>*</span>
                 <select name="flavor" required>
                   <option value="">請選擇</option>
-                  <option>香草</option>
-                  <option>巧克力</option>
-                  <option>水果</option>
-                  <option>芋頭</option>
+                  <option value="香草">香草</option>
+                  <option value="巧克力">巧克力</option>
+                  <option value="水果">水果</option>
+                  <option value="芋頭">芋頭</option>
                 </select>
               </label>
             </div>
@@ -62,9 +63,9 @@
                 <span>*</span>
                 <select name="style" required>
                   <option value="">請選擇</option>
-                  <option>簡約</option>
-                  <option>花卉</option>
-                  <option>主題造型</option>
+                  <option value="簡約">簡約</option>
+                  <option value="花卉">花卉</option>
+                  <option value="主題造型">主題造型</option>
                 </select>
               </label>
               <label>
@@ -100,6 +101,7 @@
       </div>
     </main>
     <footer class="site-footer"><div class="container">CakeCraft · 客製化蛋糕訂購平台</div></footer>
+    <script src="assets/js/i18n.js" defer></script>
     <script src="assets/js/app.js" defer></script>
   </body>
 </html>
