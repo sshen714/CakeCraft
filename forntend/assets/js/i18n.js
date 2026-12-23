@@ -11,13 +11,11 @@ const englishTranslations = {
   "我的訂單": "My Orders",
   "管理員介面": "Admin Dashboard",
   "CakeCraft · 客製化蛋糕訂購平台": "CakeCraft · Custom Cake Ordering",
-  "CakeCraft · 客製化蛋糕訂購平台　｜　營業時間與聯絡資訊待店家確認": "CakeCraft · Custom Cake Ordering | Store hours and contact details to be confirmed",
 
   // Home and customer details
   "為每個重要時刻，做一顆剛好的蛋糕": "The perfect cake for every special moment",
   "你的心意，": "Your wishes,",
   "我們做成蛋糕。": "baked into a cake.",
-  "從生日、紀念日到平凡日子的小小慶祝，挑選喜歡的蛋糕，再寫下你想要的尺寸、口味和祝福。": "From birthdays and anniversaries to everyday celebrations, choose a cake you love and make it your own with your preferred size, flavor and message.",
   "奶油蛋糕與草莓的插畫": "Illustration of a cream cake with strawberries",
   "開始訂購": "GET STARTED",
   "先留下聯絡資料": "Enter your contact details",
@@ -32,7 +30,6 @@ const englishTranslations = {
   "請填寫姓名與 09 開頭的 10 碼手機號碼。": "Enter your name and a 10-digit mobile number starting with 09.",
 
   // Menu and cake recommendations
-  "挑一款喜歡的蛋糕，再加入你的口味與祝福。價格為參考起價，實際金額由店家確認。": "Choose a cake you love, then add your preferred flavor and personal message. Prices are starting estimates, subject to store confirmation.",
   "蛋糕分類": "Cake categories",
   "全部": "All",
   "生日與紀念日": "Birthdays & Anniversaries",
@@ -120,7 +117,6 @@ const englishTranslations = {
 
   // Admin dashboard and order management
   "訂單管理": "Order Management",
-  "查看所有客製蛋糕訂單、安排取貨及更新訂單進度。": "View all custom cake orders, arrange pickups and update order progress.",
   "訂單總覽": "Order overview",
   "全部訂單": "Total orders",
   "待確認": "Pending",
