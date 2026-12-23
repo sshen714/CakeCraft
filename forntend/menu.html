@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>蛋糕菜單｜CakeCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="menu">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C</span>
+        CakeCraft
+      </a>
+      <nav aria-label="主要導覽">
+        <a class="active" href="menu.html">蛋糕菜單</a>
+        <a href="orders.html">我的訂單</a>
+      </nav>
+    </header>
+    <main class="container page-content">
+      <div class="page-heading">
+        <p class="eyebrow">OUR CAKES</p>
+        <h1>蛋糕菜單</h1>
+        <p>挑一款喜歡的蛋糕，再加入你的口味與祝福。價格為參考起價，實際金額由店家確認。</p>
+      </div>
+      <div class="category-bar" id="category-bar" role="group" aria-label="蛋糕分類"></div>
+      <div class="product-grid" id="product-grid"></div>
+      <section class="quiz-panel">
+        <div>
+          <p class="eyebrow">還沒有想法嗎？</p>
+          <h2>蛋糕靈感推薦</h2>
+          <p>回答三個小問題，找出適合你的蛋糕類型。</p>
+        </div>
+        <div class="quiz-fields">
+          <label>
+            場合
+            <select id="quiz-occasion">
+              <option value="birthday">生日或紀念日</option>
+              <option value="everyday">日常慶祝</option>
+              <option value="festival">節日</option>
+            </select>
+          </label>
+          <label>
+            風格
+            <select id="quiz-style">
+              <option value="simple">簡約</option>
+              <option value="flower">花卉</option>
+              <option value="theme">有主題的造型</option>
+            </select>
+          </label>
+          <label>
+            喜歡的色系
+            <select id="quiz-color">
+              <option value="light">淺色</option>
+              <option value="bright">鮮明</option>
+              <option value="warm">暖色</option>
+            </select>
+          </label>
+          <button id="recommend-button" class="button secondary" type="button">看看推薦</button>
+          <p id="recommend-result" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container">CakeCraft · 客製化蛋糕訂購平台</div></footer>
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>

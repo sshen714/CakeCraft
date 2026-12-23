@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CakeCraft｜客製蛋糕</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="home">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C</span>
+        CakeCraft
+      </a>
+      <span class="header-note">為每個重要時刻，做一顆剛好的蛋糕</span>
+    </header>
+    <main class="home-layout container">
+      <section class="home-copy">
+        <p class="eyebrow">CUSTOM CAKES · MADE WITH CARE</p>
+        <h1>
+          你的心意，
+          <br />
+          我們做成蛋糕。
+        </h1>
+        <p>從生日、紀念日到平凡日子的小小慶祝，挑選喜歡的蛋糕，再寫下你想要的尺寸、口味和祝福。</p>
+        <div class="hero-cake" role="img" aria-label="奶油蛋糕與草莓的插畫">
+          <div class="cake-top">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <div class="cake-body"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </section>
+      <section class="entry-card" aria-labelledby="entry-title">
+        <p class="eyebrow">開始訂購</p>
+        <h2 id="entry-title">先留下聯絡資料</h2>
+        <p>填寫姓名和電話後，就能瀏覽蛋糕菜單與查詢這次的訂單。</p>
+        <form id="entry-form">
+          <label for="customer-name">
+            姓名
+            <span>*</span>
+          </label>
+          <input
+            id="customer-name"
+            name="name"
+            autocomplete="name"
+            required
+            maxlength="30"
+            placeholder="請輸入姓名"
+          />
+          <label for="customer-phone">
+            電話
+            <span>*</span>
+          </label>
+          <input
+            id="customer-phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            required
+            pattern="09[0-9]{8}"
+            title="請輸入 09 開頭的 10 碼手機號碼"
+            placeholder="例如 0912345678"
+          />
+          <p class="form-error" id="entry-error" role="alert"></p>
+          <button class="button primary full" type="submit">
+            開始選蛋糕
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+        <p class="small-note">已有訂單？輸入相同的姓名和電話後，可到「我的訂單」查看。</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">CakeCraft · 客製化蛋糕訂購平台　｜　營業時間與聯絡資訊待店家確認</div>
+    </footer>
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>

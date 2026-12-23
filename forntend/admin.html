@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>管理後台畫面｜CakeCraft</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body data-page="admin">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">C</span>
+        CakeCraft
+      </a>
+      <span class="header-note">管理後台前端示意</span>
+    </header>
+    <main class="container page-content">
+      <div class="page-heading">
+        <p class="eyebrow">ADMIN PREVIEW</p>
+        <h1>訂單管理</h1>
+        <p>這是前端畫面示意。正式版需由後端驗證管理員身分，並從資料庫讀取訂單。</p>
+      </div>
+      <div class="admin-tools">
+        <input
+          id="admin-search"
+          type="search"
+          placeholder="搜尋姓名、電話或訂單編號"
+          aria-label="搜尋訂單"
+        />
+        <select id="admin-status" aria-label="依狀態篩選">
+          <option value="">全部狀態</option>
+          <option>Pending</option>
+          <option>Confirmed</option>
+          <option>Completed</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+      <div id="admin-list" class="orders-list"></div>
+    </main>
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>
