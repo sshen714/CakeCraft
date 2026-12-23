@@ -49,6 +49,12 @@ const products = [
   },
 ];
 const categories = ["全部", "生日與紀念日", "簡約與花卉", "主題造型", "節慶限定"];
+const statusLabels = {
+  Pending: "待確認",
+  Confirmed: "已確認",
+  Completed: "已完成",
+  Cancelled: "已取消",
+};
 const imagePath = (image) => `assets/images/${image}`;
 const currentUser = () => JSON.parse(sessionStorage.getItem("cakecraftUser") || "null");
 const allOrders = () => JSON.parse(localStorage.getItem("cakecraftOrders") || "[]");
@@ -165,43 +171,80 @@ function orderCard(order, admin = false) {
   number.textContent = `訂單 ${order.id}`;
   const status = document.createElement("span");
   status.className = `status ${order.status}`;
-  status.textContent = order.status;
+  status.textContent = admin ? statusLabels[order.status] || order.status : order.status;
   top.append(number, status);
   const title = document.createElement("h2");
   title.textContent = order.productName;
-  const details = document.createElement("div");
-  details.className = "order-meta";
-  [order.name, order.phone, order.size, order.flavor, `取貨 ${order.pickupDate}`].forEach(
-    (value) => {
-      const span = document.createElement("span");
-      span.textContent = value;
-      details.append(span);
-    },
-  );
-  card.append(top, title, details);
+  card.append(top, title);
   if (admin) {
+    const details = document.createElement("dl");
+    details.className = "admin-details";
+    [
+      ["顧客姓名", order.name],
+      ["聯絡電話", order.phone],
+      ["取貨日期", order.pickupDate],
+      ["尺寸", order.size],
+      ["口味", order.flavor],
+      ["風格", order.style],
+      ["主要色系", order.color],
+      ["蛋糕文字", order.message],
+      ["備註", order.notes, "wide"],
+    ].forEach(([label, value, className]) => {
+      const item = document.createElement("div");
+      if (className) item.className = className;
+      const term = document.createElement("dt");
+      const description = document.createElement("dd");
+      term.textContent = label;
+      description.textContent = value || "—";
+      item.append(term, description);
+      details.append(item);
+    });
+    card.append(details);
+
     const actions = document.createElement("div");
     actions.className = "admin-actions";
+    const label = document.createElement("label");
+    label.textContent = "更新狀態";
     const select = document.createElement("select");
     select.setAttribute("aria-label", `訂單 ${order.id} 狀態`);
-    ["Pending", "Confirmed", "Completed", "Cancelled"].forEach((value) => {
-      const option = new Option(value, value, false, order.status === value);
-      select.add(option);
+    Object.entries(statusLabels).forEach(([value, text]) => {
+      select.add(new Option(text, value, false, order.status === value));
     });
     select.addEventListener("change", () => {
-      const orders = allOrders();
-      const target = orders.find((item) => item.id === order.id);
-      if (target) target.status = select.value;
-      saveOrders(orders);
-      renderAdmin();
+      if (!changeAdminStatus(order, select.value)) select.value = order.status;
     });
-    actions.append(select);
+    label.append(select);
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "button secondary";
+    edit.textContent = "修改訂單";
+    edit.addEventListener("click", () => openAdminEdit(order));
+    actions.append(label, edit);
+    if (order.status !== "Cancelled") {
+      const cancel = document.createElement("button");
+      cancel.type = "button";
+      cancel.className = "button danger";
+      cancel.textContent = "取消訂單";
+      cancel.addEventListener("click", () => changeAdminStatus(order, "Cancelled"));
+      actions.append(cancel);
+    }
     card.append(actions);
+  } else {
+    const details = document.createElement("div");
+    details.className = "order-meta";
+    [order.name, order.phone, order.size, order.flavor, `取貨 ${order.pickupDate}`].forEach(
+      (value) => {
+        const span = document.createElement("span");
+        span.textContent = value;
+        details.append(span);
+      },
+    );
+    card.append(details);
   }
   return card;
 }
 
-if (page === "orders") {
+if (page === "orders" && currentUser()) {
   const user = currentUser();
   document.querySelector("#customer-greeting").textContent = `${user.name} 的訂單紀錄`;
   const orders = allOrders().filter(
@@ -214,7 +257,7 @@ if (page === "orders") {
       '<div class="empty-state"><h2>目前沒有訂單</h2><p>從菜單挑一款蛋糕，開始填寫你的訂購需求。</p><a class="button primary" href="menu.html">前往蛋糕菜單</a></div>';
 }
 
-if (page === "success") {
+if (page === "success" && currentUser()) {
   const id = sessionStorage.getItem("cakecraftLastOrder");
   const order = allOrders().find((item) => item.id === id && item.phone === currentUser().phone);
   if (!order) location.replace("orders.html");
@@ -235,20 +278,94 @@ if (page === "success") {
 }
 
 function renderAdmin() {
+  const orders = allOrders();
+  document.querySelector("#admin-total").textContent = orders.length;
+  Object.keys(statusLabels).forEach((status) => {
+    document.querySelector(`#admin-${status.toLowerCase()}`).textContent = orders.filter(
+      (order) => order.status === status,
+    ).length;
+  });
   const search = document.querySelector("#admin-search").value.trim().toLowerCase();
   const status = document.querySelector("#admin-status").value;
-  const visible = allOrders().filter(
+  const date = document.querySelector("#admin-pickup-date").value;
+  const visible = orders.filter(
     (order) =>
       (!status || order.status === status) &&
+      (!date || order.pickupDate === date) &&
       (!search ||
-        [order.id, order.name, order.phone].some((value) => value.toLowerCase().includes(search))),
+        [order.id, order.name, order.phone, order.productName].some((value) =>
+          String(value || "").toLowerCase().includes(search),
+        )),
   );
+  document.querySelector("#admin-count").textContent = `顯示 ${visible.length} / ${orders.length} 筆訂單`;
   const list = document.querySelector("#admin-list");
-  if (visible.length) list.replaceChildren(...visible.map((order) => orderCard(order, true)));
-  else list.innerHTML = '<div class="empty-state">沒有符合條件的訂單。</div>';
+  if (visible.length) {
+    list.replaceChildren(...visible.map((order) => orderCard(order, true)));
+  } else if (!orders.length) {
+    list.innerHTML = '<div class="empty-state"><h2>目前沒有訂單</h2><p>顧客送出訂購需求後，訂單就會顯示在這裡。</p><a class="button primary" href="menu.html">前往蛋糕菜單</a></div>';
+  } else {
+    list.innerHTML = '<div class="empty-state"><h2>沒有符合條件的訂單</h2><p>請調整搜尋或篩選條件。</p></div>';
+  }
 }
+
+function updateAdminOrder(id, changes, message) {
+  const orders = allOrders();
+  const target = orders.find((order) => order.id === id);
+  if (target) {
+    Object.assign(target, changes);
+    saveOrders(orders);
+  }
+  document.querySelector("#admin-feedback").textContent = target ? message : "找不到這筆訂單，請重新查詢。";
+  renderAdmin();
+}
+
+function changeAdminStatus(order, status) {
+  if (status === "Cancelled" && !window.confirm(`確定取消訂單 ${order.id} 嗎？`)) return false;
+  updateAdminOrder(order.id, { status }, `訂單 ${order.id} 已更新為「${statusLabels[status]}」。`);
+  return true;
+}
+
+function openAdminEdit(order) {
+  const form = document.querySelector("#admin-edit-form");
+  form.dataset.orderId = order.id;
+  for (const name of ["productId", "size", "flavor", "style", "color", "message", "pickupDate", "notes"]) {
+    form.elements[name].value = order[name] || "";
+  }
+  document.querySelector("#admin-edit-order").textContent = `訂單 ${order.id} · ${order.name}`;
+  document.querySelector("#admin-edit-dialog").showModal();
+}
+
 if (page === "admin") {
   document.querySelector("#admin-search").addEventListener("input", renderAdmin);
   document.querySelector("#admin-status").addEventListener("change", renderAdmin);
+  document.querySelector("#admin-pickup-date").addEventListener("change", renderAdmin);
+  document.querySelector("#admin-reset").addEventListener("click", () => {
+    document.querySelector("#admin-search").value = "";
+    document.querySelector("#admin-status").value = "";
+    document.querySelector("#admin-pickup-date").value = "";
+    renderAdmin();
+  });
+
+  const dialog = document.querySelector("#admin-edit-dialog");
+  const form = document.querySelector("#admin-edit-form");
+  products.forEach((product) => form.elements.productId.add(new Option(product.name, product.id)));
+  document.querySelector("#admin-edit-close").addEventListener("click", () => dialog.close());
+  document.querySelector("#admin-edit-cancel").addEventListener("click", () => dialog.close());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const product = products.find((item) => item.id === data.productId);
+    if (!product) return;
+    const id = form.dataset.orderId;
+    dialog.close();
+    updateAdminOrder(id, { ...data, productName: product.name }, `訂單 ${id} 已儲存修改。`);
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === "cakecraftOrders" || event.key === null) renderAdmin();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) renderAdmin();
+  });
   renderAdmin();
 }

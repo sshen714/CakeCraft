@@ -13,7 +13,7 @@ CakeCraft/
     ├── customize.html             客製需求與取貨日期表單
     ├── success.html               送出完成頁
     ├── orders.html                我的訂單
-    ├── admin.html                 管理後台畫面示意
+    ├── admin.html                 管理員介面與訂單管理
     ├── FRONTEND.md                本說明文件
     └── assets/
         ├── css/style.css          共用樣式
@@ -28,7 +28,7 @@ CakeCraft/
 3. 在 `customize.html` 填寫尺寸、口味、祝福文字與取貨日期，再送出需求。
 4. 在 `success.html` 查看送出結果，或到 `orders.html` 查詢相同姓名與電話的訂單。
 
-`admin.html` 可直接開啟，用來預覽訂單搜尋、篩選和狀態調整畫面。
+從各頁上方導覽列的「管理員介面」可進入 `admin.html`，查看所有示範訂單與各狀態的筆數。管理員可搜尋訂單編號、姓名、電話或蛋糕名稱，依狀態與取貨日期篩選、修改客製需求、更新狀態或取消訂單。修改會儲存在瀏覽器，顧客重新開啟「我的訂單」時可查看更新後的訂單。
 
 ## 目前的資料保存方式
 

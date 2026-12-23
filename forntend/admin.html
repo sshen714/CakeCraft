@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>管理後台畫面｜CakeCraft</title>
+    <title>管理員介面｜CakeCraft</title>
     <link rel="stylesheet" href="assets/css/style.css" />
   </head>
   <body data-page="admin">
@@ -12,31 +12,121 @@
         <span class="brand-mark">C</span>
         CakeCraft
       </a>
-      <span class="header-note">管理後台前端示意</span>
+      <nav aria-label="主要導覽">
+        <a href="menu.html">蛋糕菜單</a>
+        <a href="orders.html">我的訂單</a>
+        <a class="active" href="admin.html" aria-current="page">管理員介面</a>
+      </nav>
     </header>
     <main class="container page-content">
       <div class="page-heading">
-        <p class="eyebrow">ADMIN PREVIEW</p>
+        <p class="eyebrow">ADMIN DASHBOARD</p>
         <h1>訂單管理</h1>
-        <p>這是前端畫面示意。正式版需由後端驗證管理員身分，並從資料庫讀取訂單。</p>
+        <p>查看所有客製蛋糕訂單、安排取貨及更新訂單進度。</p>
       </div>
-      <div class="admin-tools">
-        <input
-          id="admin-search"
-          type="search"
-          placeholder="搜尋姓名、電話或訂單編號"
-          aria-label="搜尋訂單"
-        />
-        <select id="admin-status" aria-label="依狀態篩選">
-          <option value="">全部狀態</option>
-          <option>Pending</option>
-          <option>Confirmed</option>
-          <option>Completed</option>
-          <option>Cancelled</option>
-        </select>
-      </div>
-      <div id="admin-list" class="orders-list"></div>
+      <section class="admin-overview" aria-label="訂單總覽">
+        <div class="admin-stat total"><span>全部訂單</span><strong id="admin-total">0</strong></div>
+        <div class="admin-stat pending"><span>待確認</span><strong id="admin-pending">0</strong></div>
+        <div class="admin-stat confirmed"><span>已確認</span><strong id="admin-confirmed">0</strong></div>
+        <div class="admin-stat completed"><span>已完成</span><strong id="admin-completed">0</strong></div>
+        <div class="admin-stat cancelled"><span>已取消</span><strong id="admin-cancelled">0</strong></div>
+      </section>
+      <section class="admin-orders" aria-labelledby="admin-orders-heading">
+        <div class="admin-list-heading">
+          <h2 id="admin-orders-heading">所有訂單</h2>
+          <p id="admin-count" aria-live="polite"></p>
+        </div>
+        <div class="admin-tools">
+          <label>
+            搜尋訂單
+            <input id="admin-search" type="search" placeholder="訂單編號、姓名、電話或蛋糕名稱" />
+          </label>
+          <label>
+            訂單狀態
+            <select id="admin-status">
+              <option value="">全部狀態</option>
+              <option value="Pending">待確認</option>
+              <option value="Confirmed">已確認</option>
+              <option value="Completed">已完成</option>
+              <option value="Cancelled">已取消</option>
+            </select>
+          </label>
+          <label>
+            取貨日期
+            <input id="admin-pickup-date" type="date" />
+          </label>
+          <button id="admin-reset" class="button secondary" type="button">清除篩選</button>
+        </div>
+        <p class="admin-feedback" id="admin-feedback" role="status"></p>
+        <div id="admin-list" class="orders-list"></div>
+      </section>
+      <p class="small-note">前端展示模式 · 訂單資料儲存在目前的瀏覽器中。</p>
     </main>
+    <dialog id="admin-edit-dialog" class="admin-dialog" aria-labelledby="admin-edit-title">
+      <div class="admin-dialog-heading">
+        <h2 id="admin-edit-title">修改訂單</h2>
+        <button id="admin-edit-close" class="admin-close" type="button" aria-label="關閉修改視窗">&times;</button>
+      </div>
+      <p id="admin-edit-order" class="small-note"></p>
+      <form id="admin-edit-form">
+        <label>
+          蛋糕款式 <span>*</span>
+          <select name="productId" required></select>
+        </label>
+        <div class="field-row">
+          <label>
+            尺寸 <span>*</span>
+            <select name="size" required>
+              <option>6 吋</option>
+              <option>8 吋</option>
+              <option>10 吋</option>
+            </select>
+          </label>
+          <label>
+            口味 <span>*</span>
+            <select name="flavor" required>
+              <option>香草</option>
+              <option>巧克力</option>
+              <option>水果</option>
+              <option>芋頭</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>
+            風格 <span>*</span>
+            <select name="style" required>
+              <option>簡約</option>
+              <option>花卉</option>
+              <option>主題造型</option>
+            </select>
+          </label>
+          <label>
+            主要色系
+            <input name="color" maxlength="20" />
+          </label>
+        </div>
+        <div class="field-row">
+          <label>
+            蛋糕文字
+            <input name="message" maxlength="30" />
+          </label>
+          <label>
+            取貨日期 <span>*</span>
+            <input name="pickupDate" type="date" required />
+          </label>
+        </div>
+        <label>
+          備註
+          <textarea name="notes" rows="3" maxlength="300"></textarea>
+        </label>
+        <div class="admin-dialog-actions">
+          <button id="admin-edit-cancel" class="button secondary" type="button">取消修改</button>
+          <button class="button primary" type="submit">儲存修改</button>
+        </div>
+      </form>
+    </dialog>
+    <footer class="site-footer"><div class="container">CakeCraft · 客製化蛋糕訂購平台</div></footer>
     <script src="assets/js/app.js" defer></script>
   </body>
 </html>
